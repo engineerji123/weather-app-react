@@ -7,7 +7,8 @@ export default function SearchBox({ updateInfo }) {
     let [city, setCity] = useState("");
     let [error, setError] = useState(false);
 
-    const API_URL =  "http://localhost:5000/api/weather";
+    
+    const API_URL = "https://weather-app-react-pooi.onrender.com/api/weather";
 
 
     let getWeatherInfo = async (cityName) => {
