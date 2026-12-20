@@ -7,31 +7,35 @@ export default function SearchBox({ updateInfo }) {
     let [city, setCity] = useState("");
     let [error, setError] = useState(false);
 
-    const API_URL = "https://api.openweathermap.org/data/2.5/weather";
-    const API_KEY = "e28f7a8561e6513c0905ada0717a8dd3";
+    const API_URL =  "http://localhost:5000/api/weather";
+
 
     let getWeatherInfo = async (cityName) => {
-        let response = await fetch(
-            `${API_URL}?q=${encodeURIComponent(cityName)}&appid=${API_KEY}&units=metric`
-        );
-        let jsonResponse = await response.json();
+    let response = await fetch(
+        `${API_URL}?city=${encodeURIComponent(cityName)}`
+    );
 
-        if (jsonResponse.cod != 200) {
-            throw new Error("City not found");
-        }
+    let jsonResponse = await response.json();
 
-        let result = {
-            city: jsonResponse.name,
-            temp: jsonResponse.main.temp,
-            tempMin: jsonResponse.main.temp_min,
-            tempMax: jsonResponse.main.temp_max,
-            humidity: jsonResponse.main.humidity,
-            feelsLike: jsonResponse.main.feels_like,
-            weather: jsonResponse.weather[0].description,
-        };
-        return result;
+    if (!response.ok) {
+        throw new Error(jsonResponse.message || "City not found");
+    }
+
+    let result = {
+        city: jsonResponse.name,
+        temp: jsonResponse.main.temp,
+        tempMin: jsonResponse.main.temp_min,
+        tempMax: jsonResponse.main.temp_max,
+        humidity: jsonResponse.main.humidity,
+        feelsLike: jsonResponse.main.feels_like,
+        weather: jsonResponse.weather[0].description,
     };
 
+    return result;
+};
+    
+
+    
     let handleChange = (evt) => {
         setCity(evt.target.value);
     };
